@@ -1,34 +1,44 @@
 const taskInput = document.getElementById("task");
+
 async function breakDownTask() {
 
     const task = taskInput.value.trim();
     const result = document.getElementById("result");
 
     if (!task) {
+
         result.innerHTML = `
-            <p>Please tell me what you're trying to accomplish.</p>
+            <div class="thinking">
+                Tell me what you're trying to accomplish first.
+            </div>
         `;
+
         return;
     }
 
     result.innerHTML = `
-        <h2>Thinking...</h2>
-        <p>FocusFlow is finding your smallest first step.</p>
+        <div class="thinking">
+            <span class="thinking-dot"></span>
+            FocusFlow is finding your smallest first step...
+        </div>
     `;
 
     try {
 
-        const response = await fetch("http://localhost:3000/api/focusflow", {
-            method: "POST",
+        const response = await fetch(
+            "http://localhost:3000/api/focusflow",
+            {
+                method: "POST",
 
-            headers: {
-                "Content-Type": "application/json"
-            },
+                headers: {
+                    "Content-Type": "application/json"
+                },
 
-            body: JSON.stringify({
-                task: task
-            })
-        });
+                body: JSON.stringify({
+                    task: task
+                })
+            }
+        );
 
         const data = await response.json();
 
@@ -37,16 +47,20 @@ async function breakDownTask() {
         }
 
         result.innerHTML = `
-            <h2>Your first step</h2>
+            <h2 class="result-title">
+                Your first step
+            </h2>
 
-            <p>${data.response.replace(/\n/g, "<br>")}</p>
+            <div class="ai-response">
+                ${formatResponse(data.response)}
+            </div>
 
-            <button onclick="stuck()">
+            <button class="secondary" onclick="stuck()">
                 I'm stuck
             </button>
 
-            <button onclick="showFeedback()">
-                I'm done
+            <button class="secondary" onclick="showFeedback()">
+                I completed it ✓
             </button>
         `;
 
@@ -55,14 +69,12 @@ async function breakDownTask() {
         console.error(error);
 
         result.innerHTML = `
-            <h2>Something went wrong</h2>
+            <h2 class="result-title">
+                Something went wrong
+            </h2>
 
             <p>
                 Make sure the FocusFlow server is running.
-            </p>
-
-            <p>
-                Error: ${error.message}
             </p>
         `;
     }
@@ -75,24 +87,29 @@ async function stuck() {
     const result = document.getElementById("result");
 
     result.innerHTML = `
-        <h2>Let's make it smaller.</h2>
-        <p>FocusFlow is finding an even smaller starting point...</p>
+        <div class="thinking">
+            <span class="thinking-dot"></span>
+            Let's make the step smaller...
+        </div>
     `;
 
     try {
 
-        const response = await fetch("http://localhost:3000/api/focusflow", {
-            method: "POST",
+        const response = await fetch(
+            "http://localhost:3000/api/focusflow",
+            {
+                method: "POST",
 
-            headers: {
-                "Content-Type": "application/json"
-            },
+                headers: {
+                    "Content-Type": "application/json"
+                },
 
-            body: JSON.stringify({
-                task: task,
-                mode: "stuck"
-            })
-        });
+                body: JSON.stringify({
+                    task: task,
+                    mode: "stuck"
+                })
+            }
+        );
 
         const data = await response.json();
 
@@ -101,12 +118,16 @@ async function stuck() {
         }
 
         result.innerHTML = `
-            <h2>Let's make it smaller.</h2>
+            <h2 class="result-title">
+                Let's make it smaller.
+            </h2>
 
-            <p>${data.response.replace(/\n/g, "<br>")}</p>
+            <div class="ai-response">
+                ${formatResponse(data.response)}
+            </div>
 
-            <button onclick="startFocusTimer()">
-                Start 5-minute focus sprint
+            <button class="primary" onclick="startFocusTimer()">
+                Start a 5-minute focus sprint
             </button>
         `;
 
@@ -115,46 +136,18 @@ async function stuck() {
         console.error(error);
 
         result.innerHTML = `
-            <h2>Something went wrong</h2>
-            <p>${error.message}</p>
+            <h2 class="result-title">
+                Something went wrong
+            </h2>
+
+            <p>
+                ${error.message}
+            </p>
         `;
     }
 }
-let timeLeft = 300;
-let timerInterval;
 
-function startFocusTimer() {
 
-    const result = document.getElementById("result");
-
-    result.innerHTML = `
-        <h3 id="timer">
-            05:00
-        </h3>
-    `;
-
-    timerInterval = setInterval(function() {
-
-        timeLeft--;
-
-        const minutes = Math.floor(timeLeft / 60);
-        const seconds = timeLeft % 60;
-
-        document.getElementById("timer").innerText =
-            String(minutes).padStart(2, "0") +
-            ":" +
-            String(seconds).padStart(2, "0");
-
-        if (timeLeft <= 0) {
-
-            clearInterval(timerInterval);
-
-            document.getElementById("timer").innerText =
-                "Focus sprint complete! 🎉";
-        }
-
-    }, 1000);
-}
 function showFeedback() {
 
     const result = document.getElementById("result");
@@ -164,19 +157,21 @@ function showFeedback() {
 
         <h3>How did that step feel?</h3>
 
-        <button onclick="feedback('easy')">
+        <button class="secondary" onclick="feedback('easy')">
             Easy
         </button>
 
-        <button onclick="feedback('okay')">
+        <button class="secondary" onclick="feedback('okay')">
             Okay
         </button>
 
-        <button onclick="feedback('hard')">
+        <button class="secondary" onclick="feedback('hard')">
             Hard to start
         </button>
     `;
 }
+
+
 function feedback(level) {
 
     const result = document.getElementById("result");
@@ -184,87 +179,161 @@ function feedback(level) {
     if (level === "easy") {
 
         result.innerHTML = `
-            <h2>Nice work.</h2>
+            <h2 class="result-title">
+                Nice work. 🎉
+            </h2>
 
             <p>
-                Great! You're ready for the next small step.
+                You're ready for the next small step.
             </p>
 
-            <button onclick="nextStep()">
-                Give me the next step
+            <button class="primary" onclick="nextStep()">
+                Give me the next step →
             </button>
         `;
 
     } else if (level === "okay") {
 
         result.innerHTML = `
-            <h2>Good progress.</h2>
+            <h2 class="result-title">
+                Good progress.
+            </h2>
 
             <p>
                 Let's keep the next step small.
             </p>
 
-            <button onclick="nextStep()">
-                Give me the next step
+            <button class="primary" onclick="nextStep()">
+                Give me the next step →
             </button>
         `;
 
     } else {
 
         result.innerHTML = `
-            <h2>That's okay.</h2>
+            <h2 class="result-title">
+                That's okay.
+            </h2>
 
             <p>
-                Let's reduce the difficulty.
+                We can reduce the difficulty again.
             </p>
 
-            <button onclick="makeEvenSmaller()">
+            <button class="primary" onclick="makeEvenSmaller()">
                 Make it even smaller
             </button>
         `;
     }
 }
+
+
 function nextStep() {
 
     const result = document.getElementById("result");
 
     result.innerHTML = `
-        <h2>Next small step</h2>
+        <h2 class="result-title">
+            Next small step
+        </h2>
 
-        <p>
+        <div class="ai-response">
             Spend five minutes working on just one example.
-        </p>
-
-        <p>
+            <br><br>
             <strong>You don't need to finish it.</strong>
-        </p>
+        </div>
 
-        <button onclick="showFeedback()">
-            I completed the step ✓
+        <button class="primary" onclick="startFocusTimer()">
+            Start a 5-minute focus sprint
         </button>
     `;
 }
+
+
 function makeEvenSmaller() {
 
     const result = document.getElementById("result");
 
     result.innerHTML = `
-        <h2>Let's make it tiny.</h2>
+        <h2 class="result-title">
+            Let's make it tiny.
+        </h2>
 
-        <p>
-            Forget the assignment for a moment.
-        </p>
-
-        <p>
+        <div class="ai-response">
+            Forget the whole assignment for a moment.
+            <br><br>
             Just open the material and look at the first question.
-        </p>
-
-        <p>
+            <br><br>
             <strong>That's your only job right now.</strong>
-        </p>
+        </div>
 
-        <button onclick="startFocusTimer()">
-            Start 5-minute focus sprint
+        <button class="primary" onclick="startFocusTimer()">
+            Start a 5-minute focus sprint
         </button>
     `;
+}
+
+
+let timeLeft = 300;
+let timerInterval;
+
+function startFocusTimer() {
+
+    const result = document.getElementById("result");
+
+    clearInterval(timerInterval);
+
+    timeLeft = 300;
+
+    result.innerHTML = `
+        <h2 class="result-title">
+            Focus sprint
+        </h2>
+
+        <div id="timer" class="timer">
+            05:00
+        </div>
+
+        <p style="text-align:center;color:#667085;">
+            You only need to focus on the step above.
+        </p>
+    `;
+
+    timerInterval = setInterval(function() {
+
+        timeLeft--;
+
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+
+        const timer = document.getElementById("timer");
+
+        if (!timer) {
+            clearInterval(timerInterval);
+            return;
+        }
+
+        timer.innerText =
+            String(minutes).padStart(2, "0") +
+            ":" +
+            String(seconds).padStart(2, "0");
+
+        if (timeLeft <= 0) {
+
+            clearInterval(timerInterval);
+
+            timer.innerText =
+                "Focus sprint complete! 🎉";
+        }
+
+    }, 1000);
+}
+
+
+function formatResponse(text) {
+
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\n/g, "<br>");
 }

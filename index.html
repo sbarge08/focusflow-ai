@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,113 +13,269 @@
 
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #172033;
+            min-height: 100vh;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                Roboto, Arial, sans-serif;
+            background: #f7f8fc;
+            color: #182033;
         }
 
-        .container {
-            max-width: 750px;
-            margin: 0 auto;
-            padding: 60px 20px;
+        .page {
+            max-width: 900px;
+            margin: auto;
+            padding: 55px 24px 80px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 38px;
         }
 
         .logo {
-            font-size: 36px;
-            font-weight: bold;
+            display: inline-block;
+            font-size: 38px;
+            font-weight: 750;
+            letter-spacing: -1.5px;
             margin-bottom: 8px;
         }
 
         .tagline {
             color: #667085;
-            font-size: 18px;
-            margin-bottom: 40px;
+            font-size: 17px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-size: 30px;
+            letter-spacing: -0.7px;
+            margin: 0 0 10px;
+        }
+
+        .hero p {
+            color: #667085;
+            max-width: 620px;
+            margin: auto;
+            line-height: 1.6;
         }
 
         .card {
             background: white;
-            padding: 28px;
-            border-radius: 18px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-            margin-bottom: 24px;
+            border: 1px solid #e6e9f0;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 12px 35px rgba(20, 30, 55, 0.07);
+            margin-bottom: 22px;
         }
 
-        h2 {
-            margin-top: 0;
+        .label {
+            font-weight: 650;
+            font-size: 15px;
+            margin-bottom: 10px;
+            display: block;
         }
 
         textarea {
             width: 100%;
-            min-height: 130px;
-            padding: 16px;
-            border: 1px solid #d0d5dd;
-            border-radius: 12px;
+            min-height: 145px;
+            padding: 17px;
+            border: 1px solid #d9deea;
+            border-radius: 14px;
+            font-family: inherit;
             font-size: 16px;
+            line-height: 1.5;
             resize: vertical;
+            outline: none;
+            transition: 0.2s;
         }
 
-        button {
+        textarea:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.10);
+        }
+
+        textarea::placeholder {
+            color: #98a2b3;
+        }
+
+        .primary {
+            width: 100%;
+            margin-top: 14px;
+            padding: 14px 20px;
             border: none;
-            border-radius: 10px;
-            padding: 12px 18px;
-            margin: 10px 8px 0 0;
-            font-size: 15px;
-            cursor: pointer;
-            background: #172033;
+            border-radius: 12px;
+            background: #182033;
             color: white;
+            font-size: 16px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: 0.2s;
         }
 
-        button:hover {
-            opacity: 0.85;
+        .primary:hover {
+            transform: translateY(-1px);
+            opacity: 0.92;
+        }
+
+        .secondary {
+            border: 1px solid #d9deea;
+            background: white;
+            color: #182033;
+            border-radius: 10px;
+            padding: 11px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 8px 8px 0 0;
+        }
+
+        .secondary:hover {
+            background: #f7f8fc;
+        }
+
+        .result-card {
+            min-height: 180px;
         }
 
         #result {
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
-        .small {
+        .result-title {
+            font-size: 22px;
+            margin: 0 0 18px;
+        }
+
+        .ai-response {
+            background: #f7f8fc;
+            border-radius: 14px;
+            padding: 20px;
+            white-space: normal;
+            line-height: 1.7;
+        }
+
+        .thinking {
+            text-align: center;
+            padding: 35px 10px;
             color: #667085;
-            font-size: 14px;
+        }
+
+        .thinking-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #667eea;
+            margin-right: 7px;
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from {
+                opacity: 0.3;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .timer {
+            text-align: center;
+            font-size: 58px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin: 25px 0;
+        }
+
+        .footer {
+            text-align: center;
+            color: #98a2b3;
+            font-size: 13px;
+            margin-top: 35px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e6e9f0;
+            margin: 25px 0;
+        }
+
+        @media (max-width: 600px) {
+            .page {
+                padding: 35px 16px 60px;
+            }
+
+            .logo {
+                font-size: 32px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .card {
+                padding: 22px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="page">
 
-    <div class="logo">FocusFlow AI</div>
+    <header class="header">
+        <div class="logo">FocusFlow AI</div>
 
-    <div class="tagline">
-        One small step at a time.
-    </div>
+        <div class="tagline">
+            One small step at a time.
+        </div>
+    </header>
 
-    <div class="card">
+    <section class="hero">
+        <h1>Start without the overwhelm.</h1>
 
-        <h2>What are you trying to accomplish?</h2>
-
-        <p class="small">
-            Tell FocusFlow what feels overwhelming.
-            We'll find one manageable first step.
+        <p>
+            Tell FocusFlow what you're struggling to start.
+            We'll help you find one small, achievable first step.
         </p>
+    </section>
+
+    <section class="card">
+
+        <label class="label" for="task">
+            What are you trying to accomplish?
+        </label>
 
         <textarea
             id="task"
-            placeholder="Example: I have a 10-page paper due Friday and haven't started..."
+            placeholder="Example: I have a 10-page paper due Friday and I haven't started..."
         ></textarea>
 
-        <br>
-
-        <button onclick="breakDownTask()">
-            Break it down
+        <button class="primary" onclick="breakDownTask()">
+            Find my first step →
         </button>
 
-    </div>
+    </section>
 
-    <div class="card">
+    <section class="card result-card">
 
-        <div id="result"></div>
+        <div id="result">
 
+            <div class="thinking">
+                Your next small step will appear here.
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+        FocusFlow AI · Built with Google Gemini
     </div>
 
 </div>
